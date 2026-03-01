@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexcita — La agenda inteligente para tu negocio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:        #1a7a4a;
+      --green-light:  #2db870;
+      --green-soft:   rgba(26,122,74,0.08);
+      --cream:        #f5f0e8;
+      --cream-dark:   #ede6d6;
+      --dark:         #0e1a14;
+      --muted:        #5a7060;
+      --white:        #ffffff;
+      --accent:       #f4c842;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26,122,74,0.1);
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--dark); letter-spacing: -0.04em;
+    }
+    .logo span { color: var(--green-light); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green) !important;
+      color: var(--white) !important;
+      padding: .5rem 1.3rem; border-radius: 100px;
+      font-weight: 500 !important; transition: opacity .2s !important;
+    }
+    .nav-cta:hover { opacity: .85 !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5% 4rem; gap: 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -250px; right: -200px;
+      width: 750px; height: 750px;
+      background: radial-gradient(circle, rgba(45,184,112,0.13) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -150px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(244,200,66,0.1) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--green-soft);
+      border: 1px solid rgba(26,122,74,0.2);
+      border-radius: 100px; padding: .35rem 1rem;
+      font-size: .8rem; color: var(--green); font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: var(--green-light); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 800; line-height: 1.06;
+      letter-spacing: -0.03em; color: var(--dark);
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--green); }
+
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      line-height: 1.75; max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--white);
+      padding: .95rem 2rem; border-radius: 100px;
+      font-size: 1rem; font-weight: 500;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--dark);
+      padding: .95rem 2rem; border-radius: 100px;
+      font-size: 1rem; font-weight: 500;
+      text-decoration: none; border: 2px solid rgba(14,26,20,0.15);
+      cursor: pointer; transition: border-color .2s, color .2s, transform .15s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-secondary:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+    .hero-social-proof {
+      margin-top: 2.5rem; display: flex; align-items: center; gap: 1rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .avatars { display: flex; }
+    .avatars span {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; color: white; font-weight: 600;
+      margin-left: -8px;
+    }
+    .avatars span:first-child { margin-left: 0; background: var(--green); }
+    .avatars span:nth-child(2) { background: var(--green-light); }
+    .avatars span:nth-child(3) { background: var(--accent); color: var(--dark); }
+    .hero-social-proof p { font-size: .85rem; color: var(--muted); }
+    .hero-social-proof strong { color: var(--dark); }
+
+    .niche-tags {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-top: 2rem;
+      animation: fadeUp .7s .5s ease both;
+    }
+    .niche-tag {
+      background: var(--white);
+      border: 1px solid rgba(26,122,74,0.15);
+      border-radius: 100px; padding: .3rem .85rem;
+      font-size: .78rem; color: var(--muted); font-weight: 500;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .niche-tag:hover { background: var(--green-soft); color: var(--green); border-color: rgba(26,122,74,0.35); }
+
+    /* Hero visual */
+    .hero-visual { animation: fadeUp .8s .2s ease both; position: relative; }
+    .mockup {
+      background: var(--white); border-radius: 24px;
+      box-shadow: 0 40px 80px rgba(14,26,20,0.12), 0 0 0 1px rgba(14,26,20,0.05);
+      overflow: hidden;
+      transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+      transition: transform .5s ease;
+    }
+    .mockup:hover { transform: perspective(1000px) rotateY(-2deg) rotateX(1deg); }
+    .mockup-header {
+      background: var(--green); padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .mockup-dots { display: flex; gap: .4rem; }
+    .mockup-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+    .mockup-title { color: rgba(255,255,255,0.9); font-size: .85rem; font-weight: 500; margin-left: .5rem; }
+    .mockup-body { padding: 1.5rem; }
+    .mockup-date-row { display: flex; gap: .5rem; margin-bottom: 1.2rem; }
+    .mockup-date {
+      flex: 1; text-align: center; padding: .6rem;
+      border-radius: 10px; font-size: .75rem;
+      background: var(--cream); color: var(--muted);
+    }
+    .mockup-date.active { background: var(--green); color: white; font-weight: 600; }
+    .mockup-appt {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .75rem 1rem; border-radius: 12px;
+      margin-bottom: .6rem; border-left: 3px solid transparent;
+    }
+    .mockup-appt.confirmed { background: rgba(45,184,112,0.08); border-color: var(--green-light); }
+    .mockup-appt.pending   { background: rgba(244,200,66,0.1);  border-color: var(--accent); }
+    .mockup-appt.new       { background: rgba(26,122,74,0.06);  border-color: var(--green); }
+    .appt-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 600; color: white; flex-shrink: 0;
+    }
+    .appt-avatar.a { background: var(--green-light); }
+    .appt-avatar.b { background: var(--accent); color: var(--dark); }
+    .appt-avatar.c { background: #4ab5d9; }
+    .appt-info { flex: 1; }
+    .appt-info strong { font-size: .85rem; display: block; }
+    .appt-info span   { font-size: .75rem; color: var(--muted); }
+    .appt-badge { font-size: .65rem; font-weight: 600; padding: .2rem .5rem; border-radius: 100px; }
+    .appt-badge.ok   { background: rgba(45,184,112,0.15); color: var(--green); }
+    .appt-badge.pend { background: rgba(244,200,66,0.2); color: #9a7c00; }
+    .appt-badge.new  { background: rgba(74,181,217,0.15); color: #1a7a9a; }
+    .mockup-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .6rem; margin-top: 1.2rem; }
+    .stat-box { background: var(--cream); border-radius: 10px; padding: .75rem; text-align: center; }
+    .stat-box .num { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 800; color: var(--green); }
+    .stat-box .lbl { font-size: .65rem; color: var(--muted); margin-top: .1rem; }
+
+    .float-tag {
+      position: absolute; background: var(--white); border-radius: 14px;
+      padding: .6rem 1rem;
+      box-shadow: 0 8px 24px rgba(14,26,20,0.12);
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .8rem; font-weight: 500;
+      animation: float 3s ease-in-out infinite;
+    }
+    .float-tag.t1 { bottom: -20px; left: -30px; animation-delay: 0s; }
+    .float-tag.t2 { top: 20px; right: -44px; animation-delay: 1.5s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    /* ── PROBLEMS ── */
+    .problems {
+      padding: 6rem 5%;
+      background: var(--dark); color: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .problems::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%231a7a4a' fill-opacity='0.08'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .section-label {
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .problems h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.02em; margin-bottom: 3rem; max-width: 620px;
+    }
+    .problems h2 em { font-style: italic; color: var(--green-light); }
+    .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .problem-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 2rem;
+      transition: background .3s, border-color .3s;
+    }
+    .problem-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(45,184,112,0.35); }
+    .problem-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .problem-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+    .problem-card p  { font-size: .875rem; color: rgba(255,255,255,0.48); line-height: 1.65; }
+
+    /* ── NICHOS ── */
+    .nichos { padding: 6rem 5%; background: var(--white); }
+    .nichos-header { text-align: center; margin-bottom: 3.5rem; }
+    .nichos-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.02em; margin-bottom: .75rem;
+    }
+    .nichos-header h2 em { font-style: italic; color: var(--green); }
+    .nichos-header p { color: var(--muted); max-width: 480px; margin: 0 auto; }
+    .nichos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 960px; margin: 0 auto; }
+    .nicho-card {
+      background: var(--cream); border: 1px solid rgba(26,122,74,0.08);
+      border-radius: 18px; padding: 1.5rem 1.2rem;
+      text-align: center; cursor: default;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+    .nicho-card:hover { background: var(--green-soft); border-color: rgba(26,122,74,0.28); transform: translateY(-3px); }
+    .nicho-card .ni { font-size: 2rem; margin-bottom: .6rem; }
+    .nicho-card h4 { font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
+    .nicho-card p { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── FEATURES ── */
+    .features { padding: 7rem 5%; }
+    .features-header { text-align: center; margin-bottom: 5rem; }
+    .features-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .features-header h2 em { font-style: italic; color: var(--green); }
+    .features-header p { color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .features-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .feature-item {
+      display: flex; gap: 1.2rem; padding: 2rem;
+      background: var(--white); border-radius: 20px;
+      border: 1px solid rgba(14,26,20,0.07);
+      transition: box-shadow .3s, transform .3s;
+    }
+    .feature-item:hover { box-shadow: 0 12px 32px rgba(14,26,20,0.08); transform: translateY(-3px); }
+    .feature-icon-wrap {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--green-soft); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+    }
+    .feature-text h3 { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+    .feature-text p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── HOW ── */
+    .how { padding: 7rem 5%; background: var(--cream-dark); }
+    .how-inner { max-width: 800px; margin: 0 auto; }
+    .how h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      text-align: center; margin-bottom: 4rem;
+    }
+    .steps { display: flex; flex-direction: column; position: relative; }
+    .steps::before {
+      content: ''; position: absolute; left: 23px; top: 24px; bottom: 24px;
+      width: 2px; background: linear-gradient(to bottom, var(--green-light), transparent);
+    }
+    .step { display: flex; gap: 1.5rem; padding-bottom: 2.5rem; }
+    .step:last-child { padding-bottom: 0; }
+    .step-num {
+      width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 800; color: white; z-index: 1;
+    }
+    .step-body h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .4rem; padding-top: .65rem; }
+    .step-body p  { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── PRICING ── */
+    .pricing { padding: 7rem 5%; }
+    .pricing-header { text-align: center; margin-bottom: 4rem; }
+    .pricing-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .pricing-header p { color: var(--muted); }
+    .pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; max-width: 960px; margin: 0 auto; }
+    .price-card {
+      background: var(--white); border: 1px solid rgba(14,26,20,0.08);
+      border-radius: 24px; padding: 2.5rem 2rem;
+      position: relative; transition: transform .3s, box-shadow .3s;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(14,26,20,0.09); }
+    .price-card.featured {
+      background: var(--green); color: white;
+      border-color: transparent; transform: scale(1.03);
+    }
+    .price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+    .price-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--dark);
+      font-size: .7rem; font-weight: 700; padding: .3rem .9rem;
+      border-radius: 100px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
+    }
+    .price-card .plan { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1rem; opacity: .65; }
+    .price-card .amount { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 800; line-height: 1; }
+    .price-card .amount span { font-size: 1rem; font-weight: 400; opacity: .55; }
+    .price-card .desc { font-size: .85rem; opacity: .6; margin: .5rem 0 1.5rem; }
+    .price-card ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+    .price-card ul li { font-size: .875rem; display: flex; gap: .5rem; align-items: flex-start; }
+    .price-card ul li::before { content: '✓'; font-weight: 700; color: var(--green-light); flex-shrink: 0; }
+    .price-card.featured ul li::before { color: var(--accent); }
+    .price-card .btn-plan {
+      display: block; text-align: center; text-decoration: none;
+      padding: .85rem; border-radius: 100px;
+      font-weight: 500; font-size: .95rem;
+      background: var(--green); color: white;
+      border: none; cursor: pointer; transition: opacity .2s;
+    }
+    .price-card.featured .btn-plan { background: white; color: var(--green); }
+    .price-card .btn-plan:hover { opacity: .82; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 7rem 5%; background: var(--white); }
+    .testimonials h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      text-align: center; margin-bottom: 3.5rem;
+    }
+    .testimonials h2 em { font-style: italic; color: var(--green); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .testi-card {
+      background: var(--cream); border-radius: 20px; padding: 2rem;
+      border: 1px solid rgba(26,122,74,0.08);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .testi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14,26,20,0.07); }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .testi-card p { font-size: .9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700; color: white;
+    }
+    .testi-author strong { font-size: .875rem; display: block; }
+    .testi-author span   { font-size: .78rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 7rem 5%; background: var(--green);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .cta-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800; color: white; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .cta-section p { color: rgba(255,255,255,0.72); font-size: 1.1rem; margin-bottom: 2.5rem; }
+    .cta-form {
+      display: flex; gap: .75rem; max-width: 460px; margin: 0 auto;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .cta-form input {
+      flex: 1; min-width: 220px; padding: .9rem 1.4rem; border-radius: 100px;
+      border: none; font-size: 1rem; font-family: 'DM Sans', sans-serif; outline: none;
+    }
+    .cta-form button {
+      background: var(--accent); color: var(--dark);
+      border: none; border-radius: 100px;
+      padding: .9rem 1.8rem; font-size: 1rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: opacity .2s, transform .15s;
+    }
+    .cta-form button:hover { opacity: .9; transform: translateY(-2px); }
+    .cta-note { font-size: .8rem; color: rgba(255,255,255,0.48); margin-top: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 5%; background: var(--dark);
+      color: rgba(255,255,255,0.38);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .85rem; flex-wrap: wrap; gap: 1rem;
+    }
+    footer .logo { color: rgba(255,255,255,.65); font-size: 1.1rem; }
+    footer .logo span { color: var(--green-light); }
+    footer a { color: rgba(255,255,255,0.38); text-decoration: none; }
+    footer a:hover { color: var(--green-light); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+      .hero-visual { display: none; }
+      .problem-grid, .testi-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .nichos-grid { grid-template-columns: repeat(2,1fr); }
+      .features-list { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nex<span>cita</span></div>
+  <ul>
+    <li><a href="#nichos">Para quién</a></li>
+    <li><a href="#features">Funciones</a></li>
+    <li><a href="#pricing">Precios</a></li>
+    <li><a href="#cta" class="nav-cta">Empieza gratis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Diseñado para negocios de servicios en México y LATAM
+    </div>
+    <h1>Tu negocio <em>lleno</em>, tus clientes <em>felices</em></h1>
+    <p>Nexcita automatiza tu agenda, cobra anticipos, manda recordatorios por WhatsApp y reactiva a tus clientes inactivos — todo en piloto automático.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">🚀 Prueba gratis 14 días</a>
+      <a href="#how" class="btn-secondary">Ver cómo funciona →</a>
+    </div>
+    <div class="hero-social-proof">
+      <div class="avatars">
+        <span>MG</span><span>LR</span><span>AB</span>
+      </div>
+      <p><strong>+200 negocios</strong> ya usan Nexcita</p>
+    </div>
+    <div class="niche-tags">
+      <span class="niche-tag">💆 Spas & estética</span>
+      <span class="niche-tag">🦷 Clínicas dentales</span>
+      <span class="niche-tag">🧘 Yoga & fitness</span>
+      <span class="niche-tag">🐾 Veterinarias</span>
+      <span class="niche-tag">🍽️ Restaurantes</span>
+      <span class="niche-tag">📸 Fotógrafos</span>
+      <span class="niche-tag">🧑‍⚕️ Consultorios</span>
+      <span class="niche-tag">+ muchos más</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position:relative;">
+      <div class="mockup">
+        <div class="mockup-header">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <span class="mockup-title">📅 Agenda — Spa Serenity</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-date-row">
+            <div class="mockup-date">Lun<br><strong>10</strong></div>
+            <div class="mockup-date active">Mar<br><strong>11</strong></div>
+            <div class="mockup-date">Mié<br><strong>12</strong></div>
+            <div class="mockup-date">Jue<br><strong>13</strong></div>
+            <div class="mockup-date">Vie<br><strong>14</strong></div>
+          </div>
+          <div class="mockup-appt confirmed">
+            <div class="appt-avatar a">AR</div>
+            <div class="appt-info"><strong>Ana Ramírez</strong><span>09:00 · Masaje relajante</span></div>
+            <span class="appt-badge ok">Pagado ✓</span>
+          </div>
+          <div class="mockup-appt pending">
+            <div class="appt-avatar b">JL</div>
+            <div class="appt-info"><strong>José López</strong><span>10:30 · Corte & estilo</span></div>
+            <span class="appt-badge pend">Pendiente</span>
+          </div>
+          <div class="mockup-appt new">
+            <div class="appt-avatar c">CM</div>
+            <div class="appt-info"><strong>Carmen Medina</strong><span>12:00 · Nuevo cliente</span></div>
+            <span class="appt-badge new">Nuevo</span>
+          </div>
+          <div class="mockup-stats">
+            <div class="stat-box"><div class="num">94%</div><div class="lbl">Asistencia</div></div>
+            <div class="stat-box"><div class="num">11</div><div class="lbl">Citas hoy</div></div>
+            <div class="stat-box"><div class="num">$6.8k</div><div class="lbl">Este mes</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-tag t1"><span>💬</span> Recordatorio enviado por WhatsApp</div>
+      <div class="float-tag t2"><span>⭐</span> Nueva reseña en Google</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="problems">
+  <p class="section-label" style="color:var(--green-light);">El problema</p>
+  <h2>¿Te suena <em>familiar</em> alguno de estos?</h2>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-icon">😤</div>
+      <h3>Clientes que no se presentan</h3>
+      <p>Agendaron, confirmaron de palabra y simplemente no llegaron. Perdiste tiempo y dinero sin poder hacer nada.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📱</div>
+      <h3>Agendas por WhatsApp manual</h3>
+      <p>Pasas más tiempo contestando mensajes que atendiendo clientes. Es agotador y caótico.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">💸</div>
+      <h3>Clientes que no regresan</h3>
+      <p>Tuvieron una gran experiencia, quedaron de regresar... y nunca más supiste nada de ellos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NICHOS -->
+<section class="nichos" id="nichos">
+  <div class="nichos-header">
+    <p class="section-label" style="color:var(--green);">Para quién es</p>
+    <h2>Funciona para <em>cualquier</em> negocio de servicios</h2>
+    <p>Si tu negocio vive de citas y clientes, Nexcita es para ti.</p>
+  </div>
+  <div class="nichos-grid">
+    <div class="nicho-card"><div class="ni">💆</div><h4>Spa & Estética</h4><p>Masajes, faciales, uñas, extensiones</p></div>
+    <div class="nicho-card"><div class="ni">🦷</div><h4>Clínicas de salud</h4><p>Dentistas, nutriólogos, psicólogos</p></div>
+    <div class="nicho-card"><div class="ni">🧘</div><h4>Fitness & Bienestar</h4><p>Yoga, pilates, entrenamiento personal</p></div>
+    <div class="nicho-card"><div class="ni">🐾</div><h4>Veterinarias</h4><p>Consultas, grooming, vacunas</p></div>
+    <div class="nicho-card"><div class="ni">📸</div><h4>Fotógrafos & Creativos</h4><p>Sesiones, bodas, eventos</p></div>
+    <div class="nicho-card"><div class="ni">🚗</div><h4>Talleres & Servicios</h4><p>Mecánica, limpieza, mantenimiento</p></div>
+    <div class="nicho-card"><div class="ni">🍽️</div><h4>Restaurantes</h4><p>Reservas, eventos privados, cenas</p></div>
+    <div class="nicho-card"><div class="ni">🧑‍🏫</div><h4>Coaches & Tutores</h4><p>Sesiones, cursos, mentoría</p></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-header">
+    <p class="section-label" style="color:var(--green);">Funciones</p>
+    <h2>Todo lo que tu negocio <em>necesita</em></h2>
+    <p>Sin complicaciones ni manuales. Listo para usar en menos de 10 minutos.</p>
+  </div>
+  <div class="features-list">
+    <div class="feature-item">
+      <div class="feature-icon-wrap">🗓️</div>
+      <div class="feature-text">
+        <h3>Agenda online con tu link propio</h3>
+        <p>Tus clientes agendan solos en tu página. Tú defines horarios, servicios y duración. Olvídate del "¿a qué hora tienes?"</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon-wrap">💳</div>
+      <div class="feature-text">
+        <h3>Cobro de anticipo para confirmar</h3>
+        <p>El cliente paga un anticipo para asegurar su cita. Sin pago, sin reserva. Los no-shows caen hasta un 80%.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon-wrap">💬</div>
+      <div class="feature-text">
+        <h3>Recordatorios automáticos por WhatsApp</h3>
+        <p>24 horas y 2 horas antes de cada cita, tu cliente recibe un mensaje desde tu número. Puede confirmar o cancelar con un toque.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon-wrap">📋</div>
+      <div class="feature-text">
+        <h3>Perfil básico del cliente</h3>
+        <p>Nombre, historial de visitas, preferencias y notas. Todo en un solo lugar, sin papeles ni Excel desordenado.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon-wrap">🔔</div>
+      <div class="feature-text">
+        <h3>Reactivación de clientes inactivos</h3>
+        <p>¿Un cliente no regresa en 30 días? Nexcita le manda un WhatsApp personalizado invitándolo a agendar de nuevo.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon-wrap">⭐</div>
+      <div class="feature-text">
+        <h3>Reseñas automáticas en Google</h3>
+        <p>48 horas después del servicio, el cliente recibe un mensaje para dejar su reseña. Más reseñas = más clientes nuevos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <h2>¿Cómo funciona?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Crea tu perfil en 10 minutos</h3>
+          <p>Configura tus servicios, horarios, precio del anticipo y conecta tu WhatsApp Business. Sin necesidad de saber tecnología.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Comparte tu link de agenda</h3>
+          <p>Ponlo en Instagram, Google, tu sitio web o donde quieras. Tus clientes agendan solos, pagan el anticipo y la cita queda confirmada.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Nexcita trabaja mientras tú atiendes</h3>
+          <p>Recordatorios, cobros, perfiles, reactivaciones y reseñas suceden solos. Tú solo apareces a dar un servicio increíble.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Ve crecer tu negocio</h3>
+          <p>Más clientes que regresan, más reseñas, más visibilidad, más reservas. Tu agenda llena sin depender de nadie más.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>Negocios que ya <em>confían</em> en nosotros</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Antes perdía 2 clientes a la semana por no-shows. Desde que cobro el anticipo con Nexcita, casi no pasa. Recuperé lo que pago en suscripción en la primera semana."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--green-light);">MG</div>
+        <div><strong>María G.</strong><span>Spa & masajes, Puebla</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Mis clientes reciben el recordatorio por WhatsApp automático y ya casi nadie olvida su cita. Me ahorra una hora de mensajes manuales cada día."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:var(--accent);color:var(--dark);">DR</div>
+        <div><strong>Dr. Ramírez</strong><span>Clínica dental, CDMX</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"La función de reactivación es un juego aparte. Clientes que tenía meses sin ver me empezaron a escribir para agendar después del mensaje automático."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#4ab5d9;">LF</div>
+        <div><strong>Laura F.</strong><span>Estudio de yoga, Monterrey</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <p class="section-label" style="color:var(--green);">Precios</p>
+    <h2>Simple y predecible</h2>
+    <p>Sin costos ocultos. Cancela cuando quieras.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="plan">Básico</div>
+      <div class="amount">$299<span>/mes MXN</span></div>
+      <div class="desc">Para negocios que empiezan</div>
+      <ul>
+        <li>Hasta 50 clientes activos</li>
+        <li>Agenda online con tu link</li>
+        <li>Cobro de anticipo</li>
+        <li>100 recordatorios por WhatsApp</li>
+        <li>Perfil básico del cliente</li>
+      </ul>
+      <a href="#cta" class="btn-plan">Empezar gratis →</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">⭐ Más popular</div>
+      <div class="plan">Pro</div>
+      <div class="amount">$599<span>/mes MXN</span></div>
+      <div class="desc">Para negocios en crecimiento</div>
+      <ul>
+        <li>Hasta 200 clientes activos</li>
+        <li>Todo del plan Básico</li>
+        <li>Mensajes WhatsApp ilimitados</li>
+        <li>Reactivación automática</li>
+        <li>Reseñas automáticas en Google</li>
+        <li>Reportes mensuales</li>
+      </ul>
+      <a href="#cta" class="btn-plan">Empezar gratis →</a>
+    </div>
+    <div class="price-card">
+      <div class="plan">Negocio</div>
+      <div class="amount">$999<span>/mes MXN</span></div>
+      <div class="desc">Para negocios con equipo</div>
+      <ul>
+        <li>Hasta 5 colaboradores</li>
+        <li>Todo del plan Pro</li>
+        <li>Clientes ilimitados</li>
+        <li>Dashboard centralizado</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <a href="#cta" class="btn-plan">Contactar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>Empieza hoy, gratis por 14 días</h2>
+  <p>Sin tarjeta de crédito. Sin compromiso. Cancela cuando quieras.</p>
+  <div class="cta-form">
+    <input type="email" placeholder="tu@correo.com" />
+    <button type="button">Quiero probarlo →</button>
+  </div>
+  <p class="cta-note">🔒 Tus datos están seguros. Sin spam.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Nex<span>cita</span></div>
+  <p>© 2025 Nexcita · Hecho con ❤️ en México</p>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+</body>
+</html>
